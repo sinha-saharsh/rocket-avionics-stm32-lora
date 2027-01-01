@@ -213,7 +213,7 @@ sequenceDiagram
 ![Apogee3_Launchpad Schematic](./images/launchpad_sch.png)
 
 #### 3D PCB Top (`F.Cu`)
-![Apogee3_Launchpad 3D Top (F.Cu)](./images/launchpad_pcb_top.jpg)
+![Apogee3_Launchpad 3D Top (F.Cu)](./images/launchpad_pcb_compact.jpg)
 
 ### Circuit Description
 1. **Shared Control Core (`POWER INPUT`, `USB-C`, `CH340C`, `ESP32-WROOM-32UE`, `SX1278`):** Battery input (`J1`) + `Q1`/`D1`/`D2` protection + `TPS54302` `5.08 V` buck OR-ed with USB-C (`D3`/`D4` → `/5V_OR`) into `AP2112K-3.3`, `VBAT_ADC` on `IO34`, `CH340C` auto-reset, and `Ra-02` LoRa.
