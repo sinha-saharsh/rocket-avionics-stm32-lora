@@ -5,7 +5,7 @@
 1. **`Apogee_FC_Mainboard`** — Flight Computer (`2-layer`, `54 mm Ø` circle, double-sided assembly)
 2. **`Apogee3_FC_Powerboard`** — Rocket Power Supply & Recovery Stage (`2-layer`, `54 mm Ø` circle, single-sided)
 3. **`Apogee_Ground_Station`** — Laptop-Powered Ground Control & Telemetry Receiver (`2-layer`, `81.19 × 35.14 mm`, `27` parts)
-4. **`Apogee3_Launchpad`** — Remote Pad Controller & Status Light Rail (`2-layer`, `90.96 × 66.01 mm`)
+4. **`Apogee3_Launchpad`** — Remote Pad Controller & Status Light Rail (`2-layer`, `90.96 × 52.18 mm`)
 
 ---
 
@@ -203,7 +203,7 @@ sequenceDiagram
 
 ## 6. Board 4: `Apogee3_Launchpad` (Pad Controller & Status Rail)
 
-- **Form Factor:** Rectangular `90.96 × 66.01 mm`, **2-layer**, single-sided (`F.Cu`)
+- **Form Factor:** Rectangular `90.96 × 52.18 mm`, **2-layer**, single-sided (`F.Cu`)
 - **MCU / RF:** `ESP32-WROOM-32UE` (`U4`) + `SX1278` / `Ra-02` (`J9`/`J10`)
 - **Part Count:** `72` components
 
@@ -227,5 +227,5 @@ sequenceDiagram
 - **Shared LoRa Protocol (`firmware/common/apogee_protocol.h`):** `433 MHz` (`SF7`, `125 kHz`, Sync Word `0xA3`), `0xA3 0x5A` header + `src`/`dst`/`type`/`seq` + `CRC-16/CCITT-FALSE` isolating `NODE_FC` telemetry (`5 Hz`), `NODE_GS → NODE_LP` commands, and `NODE_LP → NODE_GS` ACKs/status (`1 Hz`).
 - **Pre-Fab Checks Before Generating Gerbers:**
   1. **Align `J5` (`Mainboard` ↔ `Powerboard`):** Currently `Mainboard J5` is at `(184.404, 96.139, 180°)` and `Powerboard J5` is at `(183.810, 94.825, 180°)` (`~1.44 mm` offset while `H1`–`H4` match). Set both `J5`s to identical `(x, y)` coordinates.
-  2. **Clean Orphan Duplicate Footprints (`F8` → Delete extra footprints):** `Powerboard` still shows an unpopulated `1×2` `SW1` below `C7` (`157.43, 111.07`), and `Launchpad` still shows a `1×2` `J5` at top-left (`91.5, 51.95`).
+  2. **Clean Orphan Duplicate Footprint (`F8` → Delete extra footprints):** `Powerboard` still shows an unpopulated `1×2` `SW1` below `C7` (`157.43, 111.07`) alongside the real `1×3` `SW1` at top-left. (`Launchpad`'s orphan `1×2` `J5` has already been removed.)
   3. **Widen Remaining `0.2 mm` Terminal Segments:** Bump `Powerboard Net-(J2-Pin_1)` and `Launchpad Net-(J3-Pin_1)` from `0.2 mm` to `0.5 mm` right at the battery terminals.
